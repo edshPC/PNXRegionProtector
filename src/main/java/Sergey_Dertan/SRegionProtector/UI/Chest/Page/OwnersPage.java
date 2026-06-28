@@ -26,7 +26,7 @@ public final class OwnersPage implements Page {
         Map<Integer, Item> list = new HashMap<>(NAVIGATORS_CACHE);
         int counter = 0;
         for (String owner : region.getOwners().stream().skip(page * 18L).limit(18).toList()) {
-            Item item = Item.get(ItemID.SKULL, 3).
+            Item item = Item.get(ItemID.EGG).
                     setCustomName(Messenger.getInstance().getMessage("gui.owners.owner-name", "@owner", owner)).
                     setLore(Messenger.getInstance().getMessage("gui.owners.owner-lore"));
             @SuppressWarnings("Duplicates")
@@ -62,7 +62,7 @@ public final class OwnersPage implements Page {
 
     @Override
     public Item getIcon() {
-        Item item = Item.get(ItemID.SKULL, 3).setCustomName(Messenger.getInstance().getMessage("gui.main.go-to-owners"));
+        Item item = Item.get(ItemID.EGG).setCustomName(Messenger.getInstance().getMessage("gui.main.go-to-owners"));
         CompoundTag nbt = item.getNamedTag();
         nbt.putString(Tags.OPEN_PAGE_TAG, this.getName());
         item.setNamedTag(nbt);

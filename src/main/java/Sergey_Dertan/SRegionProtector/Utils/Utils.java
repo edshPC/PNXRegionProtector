@@ -268,6 +268,9 @@ public abstract class Utils {
     }
 
     public static boolean directDataPacket(Player target, DataPacket pk) {
+        if (pk.protocol == Integer.MAX_VALUE) {
+            pk.protocol = target.protocol;
+        }
         try {
             Field interfaz = Player.class.getDeclaredField("interfaz");
 

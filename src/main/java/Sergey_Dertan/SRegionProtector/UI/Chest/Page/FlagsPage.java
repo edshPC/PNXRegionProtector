@@ -38,7 +38,7 @@ public final class FlagsPage implements Page {
         this.flagToBlock[RegionFlags.FLAG_EXPLODE] = BlockID.TNT;
         this.flagToBlock[RegionFlags.FLAG_EXPLODE_BLOCK_BREAK] = BlockID.TNT;
         this.flagToBlock[RegionFlags.FLAG_LIGHTER] = ItemID.FLINT_AND_STEEL;
-        this.flagToBlock[RegionFlags.FLAG_LEAVES_DECAY] = BlockID.LEAVE;
+        this.flagToBlock[RegionFlags.FLAG_LEAVES_DECAY] = BlockID.LEAVES;
         this.flagToBlock[RegionFlags.FLAG_ITEM_DROP] = ItemID.STICK;
         this.flagToBlock[RegionFlags.FLAG_MOB_SPAWN] = ItemID.SPAWN_EGG;
         this.flagToBlock[RegionFlags.FLAG_CROPS_DESTROY] = BlockID.FARMLAND;

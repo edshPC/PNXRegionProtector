@@ -4,10 +4,10 @@ import Sergey_Dertan.SRegionProtector.Command.Creation.*;
 import Sergey_Dertan.SRegionProtector.Command.Manage.*;
 import Sergey_Dertan.SRegionProtector.Event.NotifierEventHandler;
 import Sergey_Dertan.SRegionProtector.Event.RegionEventsHandler;
-import cn.nukkit.blockentity.BlockEntity;
 import cn.nukkit.command.Command;
 import cn.nukkit.plugin.LibraryLoadException;
 import cn.nukkit.plugin.PluginBase;
+import cn.nukkit.registry.Registries;
 import cn.nukkit.utils.TextFormat;
 import cn.nukkit.utils.ThreadCache;
 import cn.nukkit.utils.Utils;
@@ -141,7 +141,7 @@ public final class SRegionProtectorMain extends PluginBase {
     }
 
     private void registerBlockEntity() {
-        BlockEntity.registerBlockEntity(BlockEntityHealer.BLOCK_ENTITY_HEALER, BlockEntityHealer.class);
+        Registries.BLOCK_ENTITY.register(BlockEntityHealer.BLOCK_ENTITY_HEALER, BlockEntityHealer::new, BlockEntityHealer.class);
     }
 
     private void initSessionsClearTask() {

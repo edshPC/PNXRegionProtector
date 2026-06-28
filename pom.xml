@@ -49,6 +49,10 @@
             <url>https://www.jitpack.io</url>
         </repository>
         <repository>
+            <id>lumi-repository-snapshots</id>
+            <url>https://repo.lumi.su/snapshots</url>
+        </repository>
+        <repository>
             <id>opencollab-repo-snapshot</id>
             <url>https://repo.opencollab.dev/maven-snapshots</url>
         </repository>
@@ -63,10 +67,9 @@
     </repositories>
     <dependencies>
         <dependency>
-            <groupId>cn.powernukkitx</groupId>
-            <artifactId>powernukkitx</artifactId>
-            <version>1.20.40-r1</version>
-            <scope>provided</scope>
+            <groupId>com.koshakmine</groupId>
+            <artifactId>Lumi</artifactId>
+            <version>1.6.4-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>sergeydertan.sregionprotector</groupId>

@@ -26,7 +26,7 @@ public final class MembersPage implements Page {
         Map<Integer, Item> list = new HashMap<>(NAVIGATORS_CACHE);
         int counter = 0;
         for (String member : region.getMembers().stream().skip(page * 18).limit(18).collect(Collectors.toList())) {
-            Item item = Item.get(ItemID.SKULL, 3).
+            Item item = Item.get(ItemID.EGG).
                     setCustomName(Messenger.getInstance().getMessage("gui.members.member-name", "@member", member)).
                     setLore(Messenger.getInstance().getMessage("gui.members.member-lore"));
             CompoundTag nbt = item.getNamedTag();
@@ -60,7 +60,7 @@ public final class MembersPage implements Page {
 
     @Override
     public Item getIcon() {
-        Item item = Item.get(ItemID.SKULL, 3).setCustomName(Messenger.getInstance().getMessage("gui.main.go-to-members"));
+        Item item = Item.get(ItemID.EGG).setCustomName(Messenger.getInstance().getMessage("gui.main.go-to-members"));
         CompoundTag nbt = item.getNamedTag();
         nbt.putString(Tags.OPEN_PAGE_TAG, this.getName());
         item.setNamedTag(nbt);

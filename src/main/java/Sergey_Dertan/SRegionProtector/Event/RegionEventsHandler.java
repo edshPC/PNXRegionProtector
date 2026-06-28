@@ -9,14 +9,14 @@ import Sergey_Dertan.SRegionProtector.Utils.Pair;
 import Sergey_Dertan.SRegionProtector.Utils.Tags;
 import cn.nukkit.Player;
 import cn.nukkit.block.*;
-import cn.nukkit.blockentity.BlockEntityHopper;
+import cn.nukkit.blockentity.impl.BlockEntityHopper;
 import cn.nukkit.command.CommandSender;
 import cn.nukkit.entity.Entity;
+import cn.nukkit.entity.EntityCreature;
 import cn.nukkit.entity.item.EntityMinecartAbstract;
 import cn.nukkit.entity.item.EntityMinecartHopper;
-import cn.nukkit.entity.item.EntityPotion;
+import cn.nukkit.entity.item.EntityPotionSplash;
 import cn.nukkit.entity.mob.EntityMob;
-import cn.nukkit.entity.passive.EntityAnimal;
 import cn.nukkit.entity.weather.EntityLightning;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.EventHandler;
@@ -29,10 +29,9 @@ import cn.nukkit.event.level.ChunkUnloadEvent;
 import cn.nukkit.event.level.LevelLoadEvent;
 import cn.nukkit.event.player.*;
 import cn.nukkit.event.redstone.RedstoneUpdateEvent;
-import cn.nukkit.event.vehicle.VehicleDamageByEntityEvent;
+import cn.nukkit.event.vehicle.VehicleDamageEvent;
 import cn.nukkit.event.weather.LightningStrikeEvent;
 import cn.nukkit.item.ItemID;
-import cn.nukkit.level.EnumLevel;
 import cn.nukkit.level.Position;
 import cn.nukkit.level.Sound;
 import cn.nukkit.level.format.FullChunk;
@@ -302,7 +301,7 @@ public final class RegionEventsHandler implements Listener {
             return;
         }
         if (e.getEntity() instanceof EntityMob ||
-                e.getEntity() instanceof EntityAnimal
+                e.getEntity() instanceof EntityCreature
         ) {
             this.handleEvent(RegionFlags.FLAG_MOB_SPAWN, e.getPosition(), ev);
             if (ev.isCancelled()) e.getEntity().close();
@@ -356,7 +355,7 @@ public final class RegionEventsHandler implements Listener {
     //potion launch flag
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void projectileLaunch(ProjectileLaunchEvent e) {
-        if (!(e.getEntity() instanceof EntityPotion)) return;
+        if (!(e.getEntity() instanceof EntityPotionSplash)) return;
         Player source = null;
         if (e.getEntity().shootingEntity instanceof Player) source = (Player) e.getEntity().shootingEntity;
         this.handleEvent(RegionFlags.FLAG_POTION_LAUNCH, e.getEntity(), source, e, false, false);
@@ -469,7 +468,7 @@ public final class RegionEventsHandler implements Listener {
         if (e.getPortalType() != EntityPortalEnterEvent.PortalType.NETHER) return;
         Position portal;
         try {
-            portal = EnumLevel.convertPosBetweenNetherAndOverworld(e.getEntity()).floor();
+            portal = e.getEntity().getLevel().calculatePortalMirror(e.getEntity()).floor();
         } catch (IllegalArgumentException ex) {
             return;
         }
@@ -516,7 +515,7 @@ public final class RegionEventsHandler implements Listener {
 
     //minecart destroy
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    public void vehicleDamage(VehicleDamageByEntityEvent e) {
+    public void vehicleDamage(VehicleDamageEvent e) {
         if (!(e.getVehicle() instanceof EntityMinecartAbstract)) return;
         this.handleEvent(RegionFlags.FLAG_MINECART_DESTROY, e.getVehicle(), e.getAttacker() instanceof Player ? (Player) e.getAttacker() : null, e, true, true);
     }
