@@ -70,6 +70,7 @@
             <groupId>com.koshakmine</groupId>
             <artifactId>Lumi</artifactId>
             <version>1.6.4-SNAPSHOT</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>sergeydertan.sregionprotector</groupId>
